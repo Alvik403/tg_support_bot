@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  ticket-bot:
+    build: .
+    container_name: telegram-ticket-bot
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
